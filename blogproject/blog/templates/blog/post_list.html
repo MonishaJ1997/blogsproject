@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1>Blog Posts</h1>
+  <form method="get">
+    {{ search_form.q }}
+    <button>Search</button>
+  </form>
+
+  <div>
+    {% for post in posts %}
+      <article>
+        <h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+        <p>By {{ post.author.username }} — {{ post.created_at|date:"M d, Y" }}</p>
+        <p>{{ post.content|truncatechars:200 }}</p>
+      </article>
+    {% empty %}
+      <p>No posts found.</p>
+    {% endfor %}
+  </div>
+
+  {% if is_paginated %}
+    <div class="pagination">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Prev</a>
+      {% endif %}
+      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Next</a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endblock %}
